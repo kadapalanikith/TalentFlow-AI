@@ -1,0 +1,13 @@
+{
+  "name": "TalentFlow Candidate Workflow (example)",
+  "nodes": [
+    {"parameters":{"path":"talentflow-candidate","httpMethod":"POST","responseMode":"lastNode"},"id":"webhook","name":"Candidate webhook","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[300,300]},
+    {"parameters":{"url":"={{$env.TALENTFLOW_API_URL || 'http://localhost:8501'}}/api/candidates/process","sendBody":true,"specifyBody":"json","jsonBody":"={{ JSON.stringify($json.body) }}"},"id":"process","name":"Process candidate","type":"n8n-nodes-base.httpRequest","typeVersion":4,"position":[560,300]},
+    {"parameters":{"conditions":{"options":{"caseSensitive":true},"conditions":[{"leftValue":"={{$json.no_response_days}}","rightValue":3,"operator":{"type":"number","operation":"gt"}}]}},"id":"check","name":"Needs follow-up?","type":"n8n-nodes-base.if","typeVersion":2,"position":[820,300]},
+    {"parameters":{"url":"={{$env.TALENTFLOW_API_URL || 'http://localhost:8501'}}/api/attention","sendBody":true,"specifyBody":"json","jsonBody":"={\"candidate_id\": {{$json.candidate_id}}, \"severity\": \"low\", \"issue\": \"Candidate has not received a response\", \"recommended_action\": \"Send follow-up\"}"},"id":"attention","name":"Create attention item","type":"n8n-nodes-base.httpRequest","typeVersion":4,"position":[1080,180]}
+  ],
+  "connections":{"Candidate webhook":{"main":[[{"node":"Process candidate","type":"main","index":0}]]},"Process candidate":{"main":[[{"node":"Needs follow-up?","type":"main","index":0}]]},"Needs follow-up?":{"main":[[{"node":"Create attention item","type":"main","index":0}],[]]}},
+  "active":false,
+  "settings":{},
+  "versionId":"example-v1"
+}

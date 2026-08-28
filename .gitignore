@@ -1,0 +1,19 @@
+# Secrets and local configuration
+.env
+.env.local
+
+# Local application state and uploads
+talentflow.db
+*.sqlite
+*.sqlite3
+uploads/
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Streamlit runtime files
+.streamlit/secrets.toml
